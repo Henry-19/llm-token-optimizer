@@ -78,6 +78,12 @@ When constructing prompts or designing agent instruction files, strictly enforce
 4. **Minimal Few-Shot Examples:**
    * Rather than 5 lengthy examples, provide 1–2 ultra-concise edge-case examples that illustrate the exact boundary constraints.
 
+### 3.1 Multi-Agent Budget & Heartbeat Circuit Breakers
+When orchestrating multiple parallel agents or recurring autonomous loops (distilled from `paperclipai/paperclip` governance):
+1. **80% Warn / 100% Hard Budget Cap:** Define explicit per-project and per-agent token/cost ceilings; emit an alert at **80%** utilization and hard-pause non-critical loops at **100%**.
+2. **Atomic Task Locking:** Assign a single owner/lock per task or worktree so parallel subagents never burn duplicate tokens solving the same ticket.
+3. **External Egress Approval Gate:** Require explicit human sign-off before autonomous agents execute state-mutating external calls (public publishing, paid API batch renders, external repo writes).
+
 ---
 
 ## 4. Git Commit & Push Attribution Policy (Sole Author Enforcement)
