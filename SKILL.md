@@ -90,6 +90,12 @@ For high-volume batch classification, QA auditing, SEO/content grading, or log t
 2. **Tier 1 (System-One Structured Evaluator):** Batch-scan all items using an ultra-low-cost structured decision model (e.g., `typesafe/jev-1.14` via OpenRouter at ~$0.042/1M input + $0 output, or a Flash-tier constrained-JSON model) returning calibrated choices and confidence scores.
 3. **Flagged-Only Escalation:** Route **only** flagged errors or low-confidence items back to the frontier model for deep inspection and repair—cutting batch audit costs by 10x–50x without sacrificing quality.
 
+### 3.3 Ultra-Terse Output & Recoverable Tool-Output Compression
+Inspired by `JuliusBrussee/caveman` (124K★):
+1. **Tool-Output Truncation with Pointer:** Never dump raw 10KB+ CLI logs, stack traces, or JSON blobs into context; summarize to key error lines/counts and retain a file path pointer for on-demand recovery.
+2. **Terse Delta Reporting:** During iterative coding loops, emit concise bullet diffs (file, symbol, result) instead of multi-paragraph recaps; expand full prose only when the user asks for an explanation.
+3. **Zero Loss of Exact Identifiers:** Compression must never alter file paths, error codes, numeric thresholds, or CLI flags.
+
 ---
 
 ## 4. Git Commit & Push Attribution Policy (Sole Author Enforcement)
