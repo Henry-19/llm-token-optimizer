@@ -84,6 +84,12 @@ When orchestrating multiple parallel agents or recurring autonomous loops (disti
 2. **Atomic Task Locking:** Assign a single owner/lock per task or worktree so parallel subagents never burn duplicate tokens solving the same ticket.
 3. **External Egress Approval Gate:** Require explicit human sign-off before autonomous agents execute state-mutating external calls (public publishing, paid API batch renders, external repo writes).
 
+### 3.2 System-One / Two-Tier Structured Audit Routing
+For high-volume batch classification, QA auditing, SEO/content grading, or log triage (100–10,000+ items), never feed every item directly to a frontier reasoning model:
+1. **Tier 2 (Frontier Architect):** Author the strict typed evaluation rubric (binary pass/fail, multiple-choice enum, or bounding-box schema) and edge-case examples.
+2. **Tier 1 (System-One Structured Evaluator):** Batch-scan all items using an ultra-low-cost structured decision model (e.g., `typesafe/jev-1.14` via OpenRouter at ~$0.042/1M input + $0 output, or a Flash-tier constrained-JSON model) returning calibrated choices and confidence scores.
+3. **Flagged-Only Escalation:** Route **only** flagged errors or low-confidence items back to the frontier model for deep inspection and repair—cutting batch audit costs by 10x–50x without sacrificing quality.
+
 ---
 
 ## 4. Git Commit & Push Attribution Policy (Sole Author Enforcement)
